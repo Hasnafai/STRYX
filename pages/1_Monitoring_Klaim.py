@@ -13,7 +13,7 @@ from utils.ui import (
     format_idr,
     get_plotly_layout_defaults
 )
-from utils.data_loader import load_claim_data
+from utils.data_loader import load_claim_data, build_claim_template_bytes
 from utils.calculations import (
     calculate_kpi_summary,
     get_monthly_trends,
@@ -50,7 +50,16 @@ st.sidebar.markdown("### Upload Data")
 uploaded_file = st.sidebar.file_uploader(
     "Upload File Excel Klaim (.xlsx)",
     type=["xlsx", "xls"],
-    help="Unggah file data klaim."
+    help="Unggah file data klaim sesuai format template STRYX."
+)
+
+st.sidebar.download_button(
+    label="📥 Download Template Data Klaim (.xlsx)",
+    data=build_claim_template_bytes(),
+    file_name="template_data_klaim.xlsx",
+    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    use_container_width=True,
+    help="Unduh contoh format Excel data klaim yang sesuai dengan sistem STRYX."
 )
 
 # Load data (uploaded or default)
