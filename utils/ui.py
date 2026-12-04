@@ -1,7 +1,26 @@
+import base64
+import io
 import os
 import streamlit as st
 import plotly.graph_objects as go
 import plotly.express as px
+from PIL import Image
+
+
+@st.cache_data(show_spinner=False)
+def get_logo_base64(crop_padding: bool = True) -> str:
+    """Load assets/logo.png, optionally trim transparent padding, and return base64 string."""
+    logo_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "assets", "logo.png")
+    if not os.path.exists(logo_path):
+        return ""
+    with Image.open(logo_path) as img:
+        if crop_padding and img.mode in ("RGBA", "LA"):
+            bbox = img.getbbox()
+            if bbox:
+                img = img.crop(bbox)
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+    return base64.b64encode(buf.getvalue()).decode("utf-8")
 
 def apply_custom_css():
     """Apply the custom dark futuristic CSS styles to the Streamlit app."""

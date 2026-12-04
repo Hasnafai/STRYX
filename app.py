@@ -5,7 +5,8 @@ from utils.ui import (
     render_header,
     render_metric_card,
     format_idr,
-    get_plotly_layout_defaults
+    get_plotly_layout_defaults,
+    get_logo_base64
 )
 from utils.data_loader import load_claim_data
 from utils.calculations import calculate_kpi_summary
@@ -58,11 +59,21 @@ def show_beranda():
     )
 
     # Main Hero Banner
+    logo_b64 = get_logo_base64()
+    if logo_b64:
+        hero_brand_html = (
+            f'<div class="stryx-hero-logo-wrap">'
+            f'<img src="data:image/png;base64,{logo_b64}" alt="STRYX Logo" class="stryx-hero-logo-img" />'
+            f'</div>'
+        )
+    else:
+        hero_brand_html = '<h1 style="font-size: 2.8rem; font-weight: 800; margin: 0.6rem 0 0.4rem 0;">STRYX</h1>'
+
     st.markdown(
-        """
-        <div style="padding: 2.2rem 2rem; background: linear-gradient(135deg, rgba(20, 15, 38, 0.95) 0%, rgba(35, 20, 65, 0.85) 100%); border: 1px solid rgba(157, 78, 221, 0.35); border-radius: 18px; box-shadow: 0 10px 35px rgba(0,0,0,0.5); margin-bottom: 2rem;">
+        f"""
+        <div style="padding: 2.2rem 2rem; background: linear-gradient(135deg, rgba(20, 15, 38, 0.95) 0%, rgba(35, 20, 65, 0.85) 100%); border: 1px solid rgba(157, 78, 221, 0.35); border-radius: 10px; box-shadow: 0 5px 10px rgba(0,0,0,0.5); margin-bottom: 2rem;">
             <div class="stryx-badge">PREDICT THE LOAD, PREVENT THE RISK</div>
-            <h1 style="font-size: 2.8rem; font-weight: 800; margin: 0.6rem 0 0.4rem 0;">STRYX</h1>
+            {hero_brand_html}
             <p style="font-size: 1.15rem; color: #c77dff; font-weight: 600; margin: 0 0 0.8rem 0;">Staffing Trend & Risk Intelligence eXplorer</p>
             <p style="color: #c4bfd6; max-width: 900px; font-size: 0.96rem; line-height: 1.6; margin: 0;">
                 Platform analitik cerdas rumah sakit untuk memantau performa klaim JKN, mendeteksi risiko disparitas tarif INA-CBG, 
