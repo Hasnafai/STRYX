@@ -34,8 +34,8 @@ apply_custom_css()
 st.sidebar.markdown(
     """
     <div style="padding: 0.5rem 0 1rem 0;">
-        <span style="font-size: 1.4rem; font-weight: 800; background: linear-gradient(135deg, #ffffff 0%, #c77dff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">STRYX</span>
-        <span style="font-size: 0.75rem; color: #a7a2bd; display: block; letter-spacing: 0.05em;">STAFFING & WORKLOAD INTELLIGENCE</span>
+        <span style="font-size: 1.4rem; font-weight: 800; color: #FFFFFF; letter-spacing: 0.04em;">STRYX</span>
+        <span style="font-size: 0.75rem; color: #B1E7EA; display: block; letter-spacing: 0.05em;">STAFFING & WORKLOAD INTELLIGENCE</span>
     </div>
     """,
     unsafe_allow_html=True
@@ -225,8 +225,8 @@ if forecast_result:
                 name="Volume Historis",
                 text=hist_df["VOLUME"],
                 textposition="top center",
-                line=dict(color="#9d4edd", width=3),
-                marker=dict(size=8, color="#c77dff")
+                line=dict(color="#3A534D", width=3),
+                marker=dict(size=8, color="#3A534D")
             )
         )
 
@@ -243,8 +243,8 @@ if forecast_result:
                 name="Proyeksi Prediksi",
                 text=[""] + fut_df["VOLUME"].tolist(),
                 textposition="top center",
-                line=dict(color="#00f5d4", width=3, dash="dash"),
-                marker=dict(size=8, color="#00f5d4", symbol="star")
+                line=dict(color="#58A67F", width=3, dash="dash"),
+                marker=dict(size=9, color="#45878A", symbol="star")
             )
         )
 
@@ -303,7 +303,7 @@ if forecast_result:
             <div class="stryx-metric-card">
                 <div class="stryx-metric-label">Volume Hasil Simulasi ({surge_pct:+}%)</div>
                 <div class="stryx-metric-value">{sim_volume} Berkas</div>
-                <div style="font-size: 0.8rem; color: #a7a2bd; margin-top: 0.3rem;">Baseline: {predicted_volume} berkas</div>
+                <div style="font-size: 0.8rem; color: #5C7971; margin-top: 0.3rem;">Baseline: {predicted_volume} berkas</div>
             </div>
             """,
             unsafe_allow_html=True
@@ -314,19 +314,19 @@ if forecast_result:
             <div class="stryx-metric-card">
                 <div class="stryx-metric-label">Total Jam Kerja Koding</div>
                 <div class="stryx-metric-value">{sim_eval['total_hours_needed']:.1f} Jam</div>
-                <div style="font-size: 0.8rem; color: #a7a2bd; margin-top: 0.3rem;">Beban per Petugas: {sim_eval['total_hours_needed']/current_staff:.1f} Jam</div>
+                <div style="font-size: 0.8rem; color: #5C7971; margin-top: 0.3rem;">Beban per Petugas: {sim_eval['total_hours_needed']/current_staff:.1f} Jam</div>
             </div>
             """,
             unsafe_allow_html=True
         )
     with col_sim3:
-        sim_color = "#f72585" if sim_eval['staff_gap'] < 0 else "#00f5d4"
+        sim_color = "#9F1239" if sim_eval['staff_gap'] < 0 else "#386D55"
         st.markdown(
             f"""
             <div class="stryx-metric-card">
                 <div class="stryx-metric-label">Kebutuhan Staf Optimal</div>
                 <div class="stryx-metric-value" style="color: {sim_color};">{sim_eval['fte_recommended']} Petugas</div>
-                <div style="font-size: 0.8rem; color: #a7a2bd; margin-top: 0.3rem;">Status: <b>{sim_eval['status']}</b></div>
+                <div style="font-size: 0.8rem; color: #5C7971; margin-top: 0.3rem;">Status: <b>{sim_eval['status']}</b></div>
             </div>
             """,
             unsafe_allow_html=True
@@ -387,14 +387,14 @@ if forecast_result:
                 color="STATUS_BEBAN",
                 text="UTILISASI_PERSEN",
                 color_discrete_map={
-                    "Overload": "#f72585",
-                    "Optimal": "#00f5d4",
-                    "Underutilized": "#9d4edd"
+                    "Overload": "#E11D48",
+                    "Optimal": "#58A67F",
+                    "Underutilized": "#4E869D"
                 },
                 hover_data=["PERAN", "TOTAL_BERKAS", "TOTAL_JAM_LEMBUR", "TOTAL_BACKLOG"]
             )
             fig_staff.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
-            fig_staff.add_hline(y=100, line_dash="dot", line_color="#f72585", annotation_text="Batas Kapasitas 100%")
+            fig_staff.add_hline(y=100, line_dash="dot", line_color="#E11D48", annotation_text="Batas Kapasitas 100%")
             layout_staff = plotly_defaults.copy()
             layout_staff.update(
                 height=360,

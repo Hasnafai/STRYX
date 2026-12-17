@@ -26,8 +26,8 @@ def show_beranda():
     st.sidebar.markdown(
         """
         <div style="padding: 0.5rem 0 1rem 0;">
-            <span style="font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, #ffffff 0%, #c77dff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">STRYX</span>
-            <span style="font-size: 0.75rem; color: #a7a2bd; display: block; letter-spacing: 0.05em;">EXECUTIVE DASHBOARD PORTAL</span>
+            <span style="font-size: 1.5rem; font-weight: 800; color: #FFFFFF; letter-spacing: 0.04em;">STRYX</span>
+            <span style="font-size: 0.75rem; color: #B1E7EA; display: block; letter-spacing: 0.05em;">EXECUTIVE DASHBOARD PORTAL</span>
         </div>
         """,
         unsafe_allow_html=True
@@ -49,8 +49,8 @@ def show_beranda():
     st.sidebar.markdown("---")
     st.sidebar.markdown(
         """
-        <div style="font-size: 0.78rem; color: #6e6787;">
-            <b>STRYX v1.0.0</b><br>
+        <div style="font-size: 0.78rem; color: #A7B7B2;">
+            <b style="color: #FFFFFF;">STRYX v1.0.0</b><br>
             Staffing Trend & Risk Intelligence eXplorer<br>
             Developed for Hospital Casemix & KMKB Teams.
         </div>
@@ -67,15 +67,15 @@ def show_beranda():
             f'</div>'
         )
     else:
-        hero_brand_html = '<h1 style="font-size: 2.8rem; font-weight: 800; margin: 0.6rem 0 0.4rem 0;">STRYX</h1>'
+        hero_brand_html = '<h1 style="font-size: 2.8rem; font-weight: 800; color: #1B312D; margin: 0.6rem 0 0.4rem 0;">STRYX</h1>'
 
     st.markdown(
         f"""
-        <div style="padding: 2.2rem 2rem; background: linear-gradient(135deg, rgba(20, 15, 38, 0.95) 0%, rgba(35, 20, 65, 0.85) 100%); border: 1px solid rgba(157, 78, 221, 0.35); border-radius: 10px; box-shadow: 0 5px 10px rgba(0,0,0,0.5); margin-bottom: 2rem;">
+        <div style="padding: 2.2rem 2rem; background: linear-gradient(135deg, #FFFFFF 0%, #E5F7F8 55%, #DFF0FB 100%); border: 1px solid #B1E7EA; border-radius: 16px; box-shadow: 0 6px 24px rgba(27, 49, 45, 0.06); margin-bottom: 2rem;">
             <div class="stryx-badge">PREDICT THE LOAD, PREVENT THE RISK</div>
             {hero_brand_html}
-            <p style="font-size: 1.15rem; color: #c77dff; font-weight: 600; margin: 0 0 0.8rem 0;">Staffing Trend & Risk Intelligence eXplorer</p>
-            <p style="color: #c4bfd6; max-width: 900px; font-size: 0.96rem; line-height: 1.6; margin: 0;">
+            <p style="font-size: 1.15rem; color: #386D55; font-weight: 600; margin: 0 0 0.8rem 0;">Staffing Trend & Risk Intelligence eXplorer</p>
+            <p style="color: #3A534D; max-width: 900px; font-size: 0.96rem; line-height: 1.65; margin: 0;">
                 Platform analitik cerdas rumah sakit untuk memantau performa klaim JKN, mendeteksi risiko disparitas tarif INA-CBG, 
                 dan meramalkan beban kerja petugas verifikator/koder secara presisi berdasarkan tren pelayanan historis.
             </p>
@@ -139,22 +139,22 @@ def show_beranda():
     with col_m1:
         st.markdown(
             """
-            <div class="stryx-glass-container" style="height: 100%; border-top: 3px solid #9d4edd;">
+            <div class="stryx-glass-container" style="height: 100%; border-top: 4px solid #3A534D;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
-                    <span style="font-size: 1.25rem; font-weight: 700; color: #ffffff;">Modul 1: Monitoring Klaim</span>
+                    <span style="font-size: 1.2rem; font-weight: 700; color: #1B312D; font-family: 'Poppins', sans-serif;">Modul 1: Monitoring Klaim</span>
                     <span class="stryx-badge">OPERASIONAL & KEUANGAN</span>
                 </div>
-                <p style="color: #a7a2bd; font-size: 0.9rem; line-height: 1.6;">
+                <p style="color: #5C7971; font-size: 0.9rem; line-height: 1.6;">
                     Dashboard komprehensif untuk memantau performa klaim rumah sakit secara multidimensi:
                 </p>
-                <ul style="color: #c4bfd6; font-size: 0.88rem; line-height: 1.6; padding-left: 1.2rem;">
+                <ul style="color: #3A534D; font-size: 0.88rem; line-height: 1.65; padding-left: 1.2rem;">
                     <li><b>Ringkasan & Peringatan:</b> KPI finansial, rasio persetujuan klaim, dan tren bulanan.</li>
                     <li><b>Analisis Selisih Tarif:</b> Distribusi kasus positif/negatif/nol dan ranking diagnosis.</li>
                     <li><b>Beban Pelayanan Klinis:</b> Utilisasi ICU, jam ventilator, lama rawat (LOS), dan DPJP.</li>
                     <li><b>Peta Risiko & Audit Klaim:</b> Deteksi kasus anomali ekstrem untuk prioritas evaluasi.</li>
                     <li><b>Rekomendasi Efisiensi:</b> Saran perbaikan kendali mutu dan biaya bagi tim Casemix.</li>
                 </ul>
-                <div style="margin-top: 1.2rem; font-size: 0.82rem; color: #9d4edd; font-weight: 600;">
+                <div style="margin-top: 1.2rem; font-size: 0.84rem; color: #386D55; font-weight: 600;">
                     Buka menu <b>Monitoring Klaim</b> pada navigasi di sidebar.
                 </div>
             </div>
@@ -165,21 +165,21 @@ def show_beranda():
     with col_m2:
         st.markdown(
             """
-            <div class="stryx-glass-container" style="height: 100%; border-top: 3px solid #00f5d4;">
+            <div class="stryx-glass-container" style="height: 100%; border-top: 4px solid #58A67F;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
-                    <span style="font-size: 1.25rem; font-weight: 700; color: #ffffff;">Modul 2: Prediksi Beban Kerja</span>
-                    <span class="stryx-badge" style="color: #00f5d4; border-color: rgba(0,245,212,0.3); background: rgba(0,245,212,0.1);">PERENCANAAN SDM</span>
+                    <span style="font-size: 1.2rem; font-weight: 700; color: #1B312D; font-family: 'Poppins', sans-serif;">Modul 2: Prediksi Beban Kerja</span>
+                    <span class="stryx-badge" style="color: #1A3A30; border-color: #A5CFBA; background: #E1EFE8;">PERENCANAAN SDM</span>
                 </div>
-                <p style="color: #a7a2bd; font-size: 0.9rem; line-height: 1.6;">
+                <p style="color: #5C7971; font-size: 0.9rem; line-height: 1.6;">
                     Modul peramalan beban kerja dan rekomendasi kebutuhan tenaga verifikator klaim berbasis metode WISN:
                 </p>
-                <ul style="color: #c4bfd6; font-size: 0.88rem; line-height: 1.6; padding-left: 1.2rem;">
+                <ul style="color: #3A534D; font-size: 0.88rem; line-height: 1.65; padding-left: 1.2rem;">
                     <li><b>Peramalan Volume Klaim:</b> Model regresi tren time-series untuk memproyeksikan volume 1-3 bulan ke depan.</li>
                     <li><b>Kalkulator Beban Kerja (FTE):</b> Konversi volume berkas ke total jam kerja standar koding.</li>
                     <li><b>Rekomendasi Kuota Staf:</b> Penilaian status tim (Understaffed, Optimal, atau Overstaffed).</li>
                     <li><b>What-If Scenario Simulator:</b> Uji ketahanan tim saat menghadapi lonjakan volume klaim tidak terduga.</li>
                 </ul>
-                <div style="margin-top: 1.2rem; font-size: 0.82rem; color: #00f5d4; font-weight: 600;">
+                <div style="margin-top: 1.2rem; font-size: 0.84rem; color: #45878A; font-weight: 600;">
                     Buka menu <b>Prediksi Beban Kerja</b> pada navigasi di sidebar.
                 </div>
             </div>

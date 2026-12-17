@@ -39,8 +39,8 @@ apply_custom_css()
 st.sidebar.markdown(
     """
     <div style="padding: 0.5rem 0 1rem 0;">
-        <span style="font-size: 1.4rem; font-weight: 800; background: linear-gradient(135deg, #ffffff 0%, #c77dff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">STRYX</span>
-        <span style="font-size: 0.75rem; color: #a7a2bd; display: block; letter-spacing: 0.05em;">HOSPITAL CLAIM INTELLIGENCE</span>
+        <span style="font-size: 1.4rem; font-weight: 800; color: #FFFFFF; letter-spacing: 0.04em;">STRYX</span>
+        <span style="font-size: 0.75rem; color: #B1E7EA; display: block; letter-spacing: 0.05em;">HOSPITAL CLAIM INTELLIGENCE</span>
     </div>
     """,
     unsafe_allow_html=True
@@ -274,8 +274,8 @@ with tab_overview:
                 x=trends["BULAN_NAMA"],
                 y=trends["TARIF_RS"],
                 name="Tarif RS (Tagihan)",
-                marker_color="#9d4edd",
-                opacity=0.85,
+                marker_color="#3A534D",
+                opacity=0.9,
                 hovertemplate="Tarif RS: Rp %{y:,.0f}<extra></extra>"
             ),
             secondary_y=False
@@ -287,8 +287,8 @@ with tab_overview:
                 x=trends["BULAN_NAMA"],
                 y=trends["TARIF_INACBG"],
                 name="Tarif INA-CBG (Paket)",
-                marker_color="#00f5d4",
-                opacity=0.85,
+                marker_color="#58A67F",
+                opacity=0.9,
                 hovertemplate="Tarif INA-CBG: Rp %{y:,.0f}<extra></extra>"
             ),
             secondary_y=False
@@ -303,9 +303,9 @@ with tab_overview:
                 mode="lines+markers+text",
                 text=[format_idr(val, compact=True) for val in trends["SELISIH_TARIF"]],
                 textposition="top center",
-                textfont=dict(color="#f72585", size=11),
-                line=dict(color="#f72585", width=3, dash="dot"),
-                marker=dict(size=8, color="#f72585", symbol="diamond"),
+                textfont=dict(color="#E11D48", size=11),
+                line=dict(color="#E11D48", width=3, dash="dot"),
+                marker=dict(size=8, color="#E11D48", symbol="diamond"),
                 hovertemplate="Selisih: Rp %{y:,.0f}<extra></extra>"
             ),
             secondary_y=True
@@ -321,9 +321,9 @@ with tab_overview:
                 title="Nominal Selisih (IDR)",
                 showgrid=False,
                 zeroline=True,
-                zerolinecolor="rgba(247, 37, 133, 0.4)",
-                tickfont=dict(color="#f72585"),
-                title_font=dict(color="#f72585")
+                zerolinecolor="rgba(225, 29, 72, 0.35)",
+                tickfont=dict(color="#9F1239"),
+                title_font=dict(color="#9F1239")
             )
         )
         fig_trend.update_layout(layout_trend)
@@ -341,14 +341,14 @@ with tab_overview:
                     f"""
                     <div class="stryx-metric-card" style="margin-bottom: 0.8rem;">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-weight: 700; color: #c77dff; font-size: 0.95rem;">{row['BULAN_NAMA']}</span>
+                            <span style="font-weight: 700; color: #1B312D; font-size: 0.96rem; font-family: 'Poppins', sans-serif;">{row['BULAN_NAMA']}</span>
                             <span class="stryx-badge">{row['JUMLAH_KASUS']} Kasus</span>
                         </div>
-                        <div style="margin-top: 0.5rem; font-size: 0.83rem; color: #a7a2bd;">
-                            <div>• Total RS: <b>{format_idr(row['TARIF_RS'], compact=True)}</b></div>
-                            <div>• Total CBG: <b>{format_idr(row['TARIF_INACBG'], compact=True)}</b></div>
-                            <div>• Selisih: <b style="color: {'#f72585' if row['SELISIH_TARIF'] > 0 else '#00f5d4'};">{format_idr(row['SELISIH_TARIF'], compact=True)}</b> ({selisih_mom})</div>
-                            <div>• Rata-rata LOS: <b>{row['RATA_LOS']:.1f} hari</b> | ICU: <b>{row['KASUS_ICU']} kasus</b></div>
+                        <div style="margin-top: 0.55rem; font-size: 0.84rem; color: #5C7971;">
+                            <div>• Total RS: <b style="color: #1B312D;">{format_idr(row['TARIF_RS'], compact=True)}</b></div>
+                            <div>• Total CBG: <b style="color: #1B312D;">{format_idr(row['TARIF_INACBG'], compact=True)}</b></div>
+                            <div>• Selisih: <b style="color: {'#9F1239' if row['SELISIH_TARIF'] > 0 else '#386D55'};">{format_idr(row['SELISIH_TARIF'], compact=True)}</b> ({selisih_mom})</div>
+                            <div>• Rata-rata LOS: <b style="color: #1B312D;">{row['RATA_LOS']:.1f} hari</b> | ICU: <b style="color: #1B312D;">{row['KASUS_ICU']} kasus</b></div>
                         </div>
                     </div>
                     """,
@@ -373,9 +373,9 @@ with tab_selisih:
         st.markdown("##### Komposisi Status Selisih Tarif")
         if not summary_dist.empty:
             color_map = {
-                "Positif (Tarif RS > INA-CBG)": "#f72585",  # Pink
-                "Negatif (Tarif RS < INA-CBG)": "#00f5d4",  # Cyan
-                "Nol (Tarif RS = INA-CBG)": "#ffb703"       # Amber
+                "Positif (Tarif RS > INA-CBG)": "#E11D48",
+                "Negatif (Tarif RS < INA-CBG)": "#58A67F",
+                "Nol (Tarif RS = INA-CBG)": "#6FD2D9"
             }
             fig_pie = px.pie(
                 summary_dist,
@@ -404,7 +404,7 @@ with tab_selisih:
         for _, row in summary_dist.iterrows():
             is_pos = "Positif" in row["Kategori"]
             is_neg = "Negatif" in row["Kategori"]
-            badge_color = "#f72585" if is_pos else ("#00f5d4" if is_neg else "#ffb703")
+            badge_color = "#9F1239" if is_pos else ("#386D55" if is_neg else "#45878A")
             desc = "Tagihan RS melebihi plafon INA-CBG (Potensi Defisit RS)" if is_pos else (
                 "Tagihan RS di bawah INA-CBG (Efisiensi Biaya / Surplus RS)" if is_neg else "Klaim seimbang sempurna"
             )
@@ -413,10 +413,10 @@ with tab_selisih:
                 <div class="stryx-metric-card" style="margin-bottom: 0.6rem; padding: 0.9rem 1.1rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span style="font-weight: 700; color: {badge_color};">{row['Kategori']}</span>
-                        <span style="font-weight: 800; font-size: 1.1rem; color: #ffffff;">{row['Jumlah_Kasus']} Kasus ({row['Persentase']:.1f}%)</span>
+                        <span style="font-weight: 800; font-size: 1.08rem; color: #1B312D;">{row['Jumlah_Kasus']} Kasus ({row['Persentase']:.1f}%)</span>
                     </div>
-                    <div style="font-size: 0.82rem; color: #a7a2bd; margin-top: 0.2rem;">{desc}</div>
-                    <div style="font-size: 0.95rem; font-weight: 700; color: #f8f7fc; margin-top: 0.35rem;">
+                    <div style="font-size: 0.82rem; color: #5C7971; margin-top: 0.2rem;">{desc}</div>
+                    <div style="font-size: 0.95rem; font-weight: 700; color: #1B312D; margin-top: 0.35rem;">
                         Akumulasi: <span style="color: {badge_color};">{format_idr(row['Total_Nominal'])}</span>
                     </div>
                 </div>
@@ -456,7 +456,7 @@ with tab_selisih:
                 "Total Selisih Tarif (IDR)" if sort_choice[0] in ["selisih_terbesar", "selisih_negatif"]
                 else ("Total Biaya Pelayanan (IDR)" if sort_choice[0] == "total_tarif" else "Jumlah Episode Kasus")
             )
-            bar_color = "#f72585" if sort_choice[0] == "selisih_terbesar" else ("#00f5d4" if sort_choice[0] == "selisih_negatif" else "#9d4edd")
+            bar_color = "#E11D48" if sort_choice[0] == "selisih_terbesar" else ("#58A67F" if sort_choice[0] == "selisih_negatif" else "#3A534D")
 
             fig_top = px.bar(
                 top_diag_df[::-1],
@@ -517,7 +517,7 @@ with tab_selisih:
             orientation="h",
             text="Persentase",
             color="Persentase",
-            color_continuous_scale="Purples"
+            color_continuous_scale=["#C3E4F8", "#6FD2D9", "#58A67F", "#3A534D"]
         )
         fig_cost.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
         layout_cost = plotly_defaults.copy()
@@ -550,7 +550,7 @@ with tab_beban:
             filtered_df,
             x="LOS",
             nbins=16,
-            color_discrete_sequence=["#9d4edd"],
+            color_discrete_sequence=["#45878A"],
             marginal="box"
         )
         layout_los = plotly_defaults.copy()
@@ -578,7 +578,7 @@ with tab_beban:
             values="Kasus",
             hole=0.55,
             color="Kategori",
-            color_discrete_map={"Pasien ICU": "#f72585", "Non-ICU": "#5a189a"}
+            color_discrete_map={"Pasien ICU": "#E11D48", "Non-ICU": "#4E869D"}
         )
         layout_icu = plotly_defaults.copy()
         layout_icu.update(height=340)
@@ -605,7 +605,7 @@ with tab_beban:
             x="DPJP",
             y="TOTAL_KASUS",
             color="TOTAL_SELISIH",
-            color_continuous_scale="Viridis",
+            color_continuous_scale=["#C3E4F8", "#6FD2D9", "#58A67F", "#3A534D"],
             text="TOTAL_KASUS"
         )
         layout_dpjp = plotly_defaults.copy()
@@ -670,9 +670,9 @@ with tab_risiko:
         size="TOTAL_TARIF",
         hover_data=["SEP", "DIAGLIST", "DPJP", "KELAS_RAWAT", "ICU_LABEL", "VENT_HOUR", "DISCHARGE_STATUS"],
         color_discrete_map={
-            "Tinggi (Audit Prioritas)": "#f72585",
-            "Sedang (Waspada)": "#ffb703",
-            "Rendah (Normal)": "#00f5d4"
+            "Tinggi (Audit Prioritas)": "#E11D48",
+            "Sedang (Waspada)": "#F59E0B",
+            "Rendah (Normal)": "#58A67F"
         }
     )
     layout_scatter = plotly_defaults.copy()
@@ -751,12 +751,12 @@ with tab_rekomendasi:
     for i, rec in enumerate(recs):
         st.markdown(
             f"""
-            <div class="stryx-glass-container" style="border-left: 4px solid #9d4edd; margin-bottom: 1rem;">
+            <div class="stryx-glass-container" style="border-left: 4px solid #58A67F; margin-bottom: 1rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                    <span style="font-size: 1.05rem; font-weight: 700; color: #ffffff;">{rec['title']}</span>
+                    <span style="font-size: 1.05rem; font-weight: 700; color: #1B312D; font-family: 'Poppins', sans-serif;">{rec['title']}</span>
                     <span class="stryx-badge">{rec['category']}</span>
                 </div>
-                <p style="color: #c4bfd6; font-size: 0.92rem; line-height: 1.55; margin: 0;">{rec['text']}</p>
+                <p style="color: #3A534D; font-size: 0.92rem; line-height: 1.55; margin: 0;">{rec['text']}</p>
             </div>
             """,
             unsafe_allow_html=True
@@ -775,7 +775,7 @@ with tab_rekomendasi:
                 y=["TOTAL_TARIF_RS", "TOTAL_TARIF_INACBG"],
                 barmode="group",
                 title="Perbandingan Tarif RS vs INA-CBG pada Top Defisit",
-                color_discrete_map={"TOTAL_TARIF_RS": "#9d4edd", "TOTAL_TARIF_INACBG": "#00f5d4"}
+                color_discrete_map={"TOTAL_TARIF_RS": "#3A534D", "TOTAL_TARIF_INACBG": "#58A67F"}
             )
             layout_def = plotly_defaults.copy()
             layout_def.update(height=320)
@@ -786,8 +786,8 @@ with tab_rekomendasi:
             st.markdown(
                 """
                 <div class="stryx-metric-card" style="height: 320px; display: flex; flex-direction: column; justify-content: center;">
-                    <div style="font-weight: 700; color: #c77dff; font-size: 1rem; margin-bottom: 0.6rem;">🎯 Rekomendasi Intervensi:</div>
-                    <ul style="color: #a7a2bd; font-size: 0.88rem; line-height: 1.6; margin: 0; padding-left: 1.2rem;">
+                    <div style="font-weight: 700; color: #386D55; font-size: 1rem; margin-bottom: 0.6rem; font-family: 'Poppins', sans-serif;">🎯 Rekomendasi Intervensi:</div>
+                    <ul style="color: #3A534D; font-size: 0.88rem; line-height: 1.65; margin: 0; padding-left: 1.2rem;">
                         <li>Lakukan audit klinis berkala terhadap peresepan obat paten vs generik pada kasus-kasus fraktur dan infeksi berat.</li>
                         <li>Pastikan kodifikasi INA-CBG menggunakan diagnosis sekunder yang akurat untuk mengklaim Severity Level yang sesuai.</li>
                         <li>Bahas bersama Komite Medis dan KSM terkait mengenai variasi biaya operasi antar dokter DPJP.</li>
