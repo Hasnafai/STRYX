@@ -128,23 +128,58 @@ section[data-testid="stSidebar"] hr {
     border-color: rgba(167, 183, 178, 0.28);
 }
 
-/* Keep sidebar inputs readable with dark text on light surface */
+/* Keep sidebar file uploader dropzone & browse button ultra-readable */
 section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
-    background-color: rgba(244, 250, 254, 0.96);
-    border: 1px dashed var(--aqua-500);
-    border-radius: 12px;
-    color: var(--teal-900);
+    background-color: #F4FAFE !important;
+    border: 1.5px dashed var(--aqua-700) !important;
+    border-radius: 12px !important;
+    color: var(--teal-900) !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] small,
 section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] span,
-section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] div {
-    color: var(--teal-700);
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] div,
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"] * {
+    color: var(--teal-700) !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button,
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] section button,
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: var(--teal-700) !important;
+    border: 1px solid var(--teal-700) !important;
+    border-radius: 8px !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button *,
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] section button *,
+[data-testid="stFileUploaderDropzone"] button * {
+    color: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button:hover,
+[data-testid="stFileUploaderDropzone"] button:hover {
+    background-color: var(--seaweed-500) !important;
+    border-color: var(--seaweed-500) !important;
+    color: var(--seaweed-900) !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button:hover *,
+[data-testid="stFileUploaderDropzone"] button:hover * {
+    color: var(--seaweed-900) !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderFileName"],
 section[data-testid="stSidebar"] [data-testid="stFileUploaderFileData"] small {
     color: #F2F4F4 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDeleteBtn"] button,
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDeleteBtn"] svg {
+    color: #F2F4F4 !important;
+    fill: #F2F4F4 !important;
 }
 
 /* Hero & Category Badges */
@@ -309,52 +344,92 @@ div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
 }
 
 /* Primary Buttons (Deep Teal 700 & Seaweed 500) */
-.stButton > button {
-    background: var(--teal-700);
+.stButton > button,
+[data-testid="stButton"] button {
+    background: var(--teal-700) !important;
     color: #FFFFFF !important;
-    font-weight: 600;
-    border-radius: 10px;
-    border: 1px solid var(--teal-700);
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--teal-700) !important;
     padding: 0.45rem 1.25rem;
     transition: all 0.2s ease;
     box-shadow: 0 2px 8px rgba(27, 49, 45, 0.12);
 }
 
-.stButton > button:hover {
-    background: var(--seaweed-700);
-    border-color: var(--seaweed-700);
+.stButton > button *,
+[data-testid="stButton"] button * {
+    color: #FFFFFF !important;
+}
+
+.stButton > button:hover,
+[data-testid="stButton"] button:hover {
+    background: var(--seaweed-700) !important;
+    border-color: var(--seaweed-700) !important;
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(56, 109, 85, 0.25);
     color: #FFFFFF !important;
 }
 
-.stDownloadButton > button {
-    background: var(--seaweed-500);
+.stDownloadButton > button,
+[data-testid="stDownloadButton"] button {
+    background: var(--seaweed-500) !important;
     color: var(--seaweed-900) !important;
-    font-weight: 700;
-    border-radius: 10px;
-    border: 1px solid var(--seaweed-500);
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--seaweed-500) !important;
     padding: 0.45rem 1.25rem;
     transition: all 0.2s ease;
 }
 
-.stDownloadButton > button:hover {
-    background: var(--seaweed-700);
-    border-color: var(--seaweed-700);
-    color: #FFFFFF !important;
+.stDownloadButton > button *,
+.stDownloadButton > button p,
+[data-testid="stDownloadButton"] button *,
+[data-testid="stDownloadButton"] button p {
+    color: var(--seaweed-900) !important;
+    font-weight: 700 !important;
+}
+
+.stDownloadButton > button:hover,
+[data-testid="stDownloadButton"] button:hover {
+    background: var(--aqua-500) !important;
+    border-color: var(--aqua-500) !important;
+    color: var(--aqua-900) !important;
     transform: translateY(-1px);
 }
 
+.stDownloadButton > button:hover *,
+.stDownloadButton > button:hover p,
+[data-testid="stDownloadButton"] button:hover *,
+[data-testid="stDownloadButton"] button:hover p {
+    color: var(--aqua-900) !important;
+}
+
 /* Sidebar button contrast adjustment */
-section[data-testid="stSidebar"] .stButton > button {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(177, 231, 234, 0.45);
+section[data-testid="stSidebar"] .stButton > button,
+section[data-testid="stSidebar"] [data-testid="stButton"] button {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(177, 231, 234, 0.55) !important;
     color: #FFFFFF !important;
 }
 
-section[data-testid="stSidebar"] .stButton > button:hover {
-    background: var(--seaweed-500);
-    border-color: var(--seaweed-500);
+section[data-testid="stSidebar"] .stButton > button *,
+section[data-testid="stSidebar"] .stButton > button p,
+section[data-testid="stSidebar"] [data-testid="stButton"] button *,
+section[data-testid="stSidebar"] [data-testid="stButton"] button p {
+    color: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button:hover,
+section[data-testid="stSidebar"] [data-testid="stButton"] button:hover {
+    background: var(--seaweed-500) !important;
+    border-color: var(--seaweed-500) !important;
+    color: var(--seaweed-900) !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button:hover *,
+section[data-testid="stSidebar"] .stButton > button:hover p,
+section[data-testid="stSidebar"] [data-testid="stButton"] button:hover *,
+section[data-testid="stSidebar"] [data-testid="stButton"] button:hover p {
     color: var(--seaweed-900) !important;
 }
 
