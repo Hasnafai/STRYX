@@ -34,7 +34,7 @@ def apply_custom_css():
         st.markdown(
             """
             <style>
-            .stApp { background-color: #0a0813; color: #f8f7fc; }
+            .stApp { background-color: #F4FAFE; color: #1B312D; }
             </style>
             """,
             unsafe_allow_html=True
@@ -71,15 +71,15 @@ def format_idr(amount, compact=False):
     return f"Rp {formatted}"
 
 def render_header(title, subtitle=None, badge=None):
-    """Render a futuristic page or section header."""
+    """Render a clean healthcare page or section header."""
     badge_html = f'<div class="stryx-badge">{badge}</div>' if badge else ""
-    subtitle_html = f'<p style="color: #a7a2bd; font-size: 0.95rem; margin-top: 0.35rem; margin-bottom: 1.25rem;">{subtitle}</p>' if subtitle else ""
+    subtitle_html = f'<p style="color: #5C7971; font-size: 0.95rem; margin-top: 0.35rem; margin-bottom: 1.25rem;">{subtitle}</p>' if subtitle else ""
     
     st.markdown(
         f"""
         <div style="margin-bottom: 1rem;">
             {badge_html}
-            <h1 style="margin: 0.3rem 0 0 0; font-size: 2.1rem; font-weight: 800;">{title}</h1>
+            <h1 style="margin: 0.3rem 0 0 0; font-size: 2rem; font-weight: 700; color: #1B312D;">{title}</h1>
             {subtitle_html}
         </div>
         """,
@@ -88,12 +88,12 @@ def render_header(title, subtitle=None, badge=None):
 
 def render_metric_card(label, value, delta=None, delta_type="neutral", sublabel=None):
     """
-    Render a custom glassmorphism metric card.
-    delta_type: 'positive' (cyan), 'negative' (pink), 'neutral' (violet/gray)
+    Render a clean white healthcare metric card on Pale Sky background.
+    delta_type: 'positive' (seaweed), 'negative' (coral red), 'neutral' (pale sky / teal)
     """
     delta_class = f"stryx-delta-{delta_type}"
     delta_html = f'<div class="stryx-metric-delta {delta_class}">{delta}</div>' if delta else ""
-    sublabel_html = f'<div style="font-size: 0.72rem; color: #6e6787; margin-top: 0.35rem;">{sublabel}</div>' if sublabel else ""
+    sublabel_html = f'<div style="font-size: 0.75rem; color: #5C7971; margin-top: 0.35rem;">{sublabel}</div>' if sublabel else ""
     
     card_html = f"""
     <div class="stryx-metric-card">
@@ -108,24 +108,24 @@ def render_metric_card(label, value, delta=None, delta_type="neutral", sublabel=
 def render_smart_alert(title, message, alert_type="info"):
     """
     Render a styled smart alert card.
-    alert_type: 'info' (violet), 'warning' (amber), 'danger' (pink), 'success' (cyan)
+    alert_type: 'info' (pearl aqua/sky), 'warning' (amber), 'danger' (crimson), 'success' (seaweed)
     """
     type_class = f"stryx-alert-{alert_type}"
     icons = {
-        "info": "⚡",
+        "info": "ℹ️",
         "warning": "⚠️",
         "danger": "🚨",
         "success": "✅"
     }
-    icon = icons.get(alert_type, "⚡")
+    icon = icons.get(alert_type, "ℹ️")
     
     html = f"""
     <div class="stryx-alert-banner {type_class}">
         <div style="display: flex; align-items: flex-start; gap: 10px;">
-            <span style="font-size: 1.2rem; line-height: 1;">{icon}</span>
+            <span style="font-size: 1.2rem; line-height: 1.2;">{icon}</span>
             <div>
-                <strong style="color: #ffffff; font-size: 0.92rem; letter-spacing: 0.02em;">{title}</strong>
-                <p style="margin: 0.2rem 0 0 0; color: #c4bfd6; font-size: 0.85rem; line-height: 1.45;">{message}</p>
+                <strong style="color: #1B312D; font-size: 0.94rem; letter-spacing: 0.01em;">{title}</strong>
+                <p style="margin: 0.2rem 0 0 0; color: #3A534D; font-size: 0.86rem; line-height: 1.48;">{message}</p>
             </div>
         </div>
     </div>
@@ -134,45 +134,47 @@ def render_smart_alert(title, message, alert_type="info"):
 
 def get_plotly_layout_defaults():
     """
-    Standard Plotly layout matching the STRYX dark futuristic aesthetic.
+    Standard Plotly layout matching the STRYX Teal, Seaweed, and Sky healthcare palette.
     """
     return dict(
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(18, 14, 36, 0.45)",
-        font=dict(family="Plus Jakarta Sans, sans-serif", color="#f8f7fc", size=12),
-        margin=dict(l=40, r=30, t=50, b=40),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FAFDFE",
+        font=dict(family="Inter, sans-serif", color="#1B312D", size=12),
+        title_font=dict(family="Poppins, sans-serif", color="#1B312D", size=15),
+        margin=dict(l=40, r=30, t=55, b=40),
         xaxis=dict(
-            gridcolor="rgba(157, 78, 221, 0.12)",
-            zerolinecolor="rgba(157, 78, 221, 0.25)",
-            tickfont=dict(color="#a7a2bd", size=11),
-            title_font=dict(color="#c77dff", size=12)
+            gridcolor="#E2E7E5",
+            zerolinecolor="#A7B7B2",
+            tickfont=dict(color="#3A534D", size=11),
+            title_font=dict(color="#1B312D", size=12)
         ),
         yaxis=dict(
-            gridcolor="rgba(157, 78, 221, 0.12)",
-            zerolinecolor="rgba(157, 78, 221, 0.25)",
-            tickfont=dict(color="#a7a2bd", size=11),
-            title_font=dict(color="#c77dff", size=12)
+            gridcolor="#E2E7E5",
+            zerolinecolor="#A7B7B2",
+            tickfont=dict(color="#3A534D", size=11),
+            title_font=dict(color="#1B312D", size=12)
         ),
         legend=dict(
-            bgcolor="rgba(20, 15, 38, 0.8)",
-            bordercolor="rgba(157, 78, 221, 0.2)",
+            bgcolor="rgba(255, 255, 255, 0.92)",
+            bordercolor="#DFF0FB",
             borderwidth=1,
-            font=dict(color="#f8f7fc", size=11)
+            font=dict(color="#1B312D", size=11)
         ),
         hoverlabel=dict(
-            bgcolor="#1b1233",
+            bgcolor="#FFFFFF",
             font_size=12,
-            font_family="Plus Jakarta Sans, sans-serif",
-            bordercolor="#9d4edd"
+            font_family="Inter, sans-serif",
+            font_color="#1B312D",
+            bordercolor="#58A67F"
         ),
         colorway=[
-            "#9d4edd",  # Electric Violet
-            "#00f5d4",  # Neon Cyan
-            "#f72585",  # Neon Pink
-            "#ffb703",  # Amber Glow
-            "#4cc9f0",  # Sky Blue
-            "#7209b7",  # Deep Purple
-            "#3a0ca3",  # Indigo
-            "#b5179e"   # Magenta
+            "#3A534D",  # Deep Teal 700
+            "#58A67F",  # Seaweed 500
+            "#45878A",  # Pearl Aqua 700
+            "#4E869D",  # Frozen Lake 700
+            "#6FD2D9",  # Pearl Aqua 500
+            "#7FD1FA",  # Frozen Lake 500
+            "#5C7971",  # Deep Teal 500
+            "#386D55"   # Seaweed 700
         ]
     )

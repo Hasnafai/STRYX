@@ -1,106 +1,185 @@
 /* =============================================================================
    STRYX - Staffing Trend & Risk Intelligence eXplorer
-   Theme: Dark Futuristic (Deep Violet, Cyber Purple, Neon Accents)
+   Theme: Healthcare Clinical Analytics (Deep Teal, Seaweed, Pearl Aqua, Frozen Lake, Pale Sky)
    ============================================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg-primary: #0a0813;
-    --bg-secondary: #120e24;
-    --bg-card: rgba(20, 15, 38, 0.85);
-    --bg-card-hover: rgba(28, 20, 52, 0.95);
-    --accent-purple-glow: rgba(157, 78, 221, 0.35);
-    --primary-violet: #9d4edd;
-    --light-violet: #c77dff;
-    --deep-violet: #5a189a;
-    --neon-cyan: #00f5d4;
-    --neon-pink: #f72585;
-    --neon-amber: #ffb703;
-    --text-primary: #f8f7fc;
-    --text-secondary: #a7a2bd;
-    --text-muted: #6e6787;
-    --border-subtle: rgba(157, 78, 221, 0.22);
-    --border-glow: rgba(199, 125, 255, 0.5);
+    /* Deep Teal */
+    --teal-900: #1B312D;
+    --teal-800: #28423D;
+    --teal-700: #3A534D;
+    --teal-500: #5C7971;
+    --teal-300: #A7B7B2;
+    --teal-100: #E2E7E5;
+    --teal-50:  #F2F4F4;
+
+    /* Seaweed */
+    --seaweed-900: #1A3A30;
+    --seaweed-700: #386D55;
+    --seaweed-500: #58A67F;
+    --seaweed-300: #A5CFBA;
+    --seaweed-100: #E1EFE8;
+    --seaweed-50:  #F2F8F5;
+
+    /* Pearl Aqua */
+    --aqua-900: #1F4342;
+    --aqua-700: #45878A;
+    --aqua-500: #6FD2D9;
+    --aqua-300: #B1E7EA;
+    --aqua-100: #E5F7F8;
+    --aqua-50:  #F3F8FC;
+
+    /* Frozen Lake */
+    --sky-900: #224348;
+    --sky-700: #4E869D;
+    --sky-500: #7FD1FA;
+    --sky-300: #BAE6FC;
+    --sky-100: #E8F7FE;
+    --sky-50:  #F5FBFF;
+
+    /* Pale Sky */
+    --pale-900: #304648;
+    --pale-700: #76919C;
+    --pale-500: #C3E4F8;
+    --pale-300: #DFF0FB;
+    --pale-100: #F4FAFE;
+    --pale-50:  #FAFDFE;
+
+    /* Semantic Healthcare Accents (high contrast on white/pale backgrounds) */
+    --status-positive-text: #1A3A30;
+    --status-positive-bg:   #E1EFE8;
+    --status-positive-bdr:  #58A67F;
+
+    --status-negative-text: #9F1239;
+    --status-negative-bg:   #FFE4E6;
+    --status-negative-bdr:  #E11D48;
+
+    --status-warning-text:  #92400E;
+    --status-warning-bg:    #FEF3C7;
+    --status-warning-bdr:   #F59E0B;
 }
 
-/* Global Font & Body */
+/* Global Typography */
 html, body, [class*="css"] {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--teal-900);
 }
 
-code, kbd, samp, pre {
-    font-family: 'JetBrains Mono', monospace;
-}
-
-/* Futuristic Background Radial Gradient */
-.stApp {
-    background-color: var(--bg-primary);
-    background-image: 
-        radial-gradient(circle at 10% 0%, rgba(90, 24, 154, 0.18) 0%, transparent 40%),
-        radial-gradient(circle at 90% 90%, rgba(157, 78, 221, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 50% 50%, rgba(18, 14, 36, 0.6) 0%, transparent 100%);
-    background-attachment: fixed;
-}
-
-/* Sidebar Custom Styling */
-section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0e0a1c 0%, #08060f 100%);
-    border-right: 1px solid var(--border-subtle);
-}
-
-section[data-testid="stSidebar"] hr {
-    border-color: var(--border-subtle);
-}
-
-/* Header & Typography */
 h1, h2, h3, h4, h5, h6 {
-    color: var(--text-primary);
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--teal-900);
     font-weight: 700;
     letter-spacing: -0.02em;
 }
 
 h1 {
-    background: linear-gradient(135deg, #ffffff 0%, #e0aaff 60%, #9d4edd 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--teal-900);
 }
 
-/* Hero Badge */
+/* Main App Background (Pale Sky 100 #F4FAFE with soft clinical gradients) */
+.stApp {
+    background-color: var(--pale-100);
+    background-image:
+        radial-gradient(circle at 8% 0%, rgba(195, 228, 248, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 92% 95%, rgba(111, 210, 217, 0.16) 0%, transparent 42%);
+    background-attachment: fixed;
+}
+
+/* Sidebar (Deep Teal 800/900 with crisp white text - 10.9:1 contrast) */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, var(--teal-800) 0%, var(--teal-900) 100%);
+    border-right: 1px solid var(--teal-700);
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] h4,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] li,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+    color: #F2F4F4;
+}
+
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: var(--aqua-300);
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] span {
+    color: #F2F4F4 !important;
+    font-weight: 500;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] {
+    background-color: rgba(88, 166, 127, 0.25) !important;
+    border-left: 3px solid var(--aqua-500);
+    border-radius: 8px;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"]:hover {
+    background-color: rgba(111, 210, 217, 0.15) !important;
+    border-radius: 8px;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: rgba(167, 183, 178, 0.28);
+}
+
+/* Keep sidebar inputs readable with dark text on light surface */
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
+    background-color: rgba(244, 250, 254, 0.96);
+    border: 1px dashed var(--aqua-500);
+    border-radius: 12px;
+    color: var(--teal-900);
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] small,
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] span,
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] div {
+    color: var(--teal-700);
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderFileName"],
+section[data-testid="stSidebar"] [data-testid="stFileUploaderFileData"] small {
+    color: #F2F4F4 !important;
+}
+
+/* Hero & Category Badges */
 .stryx-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 4px 12px;
     border-radius: 9999px;
-    font-size: 0.75rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.74rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    background: rgba(157, 78, 221, 0.15);
-    border: 1px solid rgba(199, 125, 255, 0.35);
-    color: var(--light-violet);
-    box-shadow: 0 0 14px rgba(157, 78, 221, 0.2);
+    background: var(--aqua-100);
+    border: 1px solid var(--aqua-300);
+    color: var(--aqua-900);
 }
 
-/* Futuristic Metric Cards */
+/* Healthcare White Metric Cards on Pale Sky Background */
 .stryx-metric-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
+    background: #FFFFFF;
+    border: 1px solid var(--pale-300);
     border-radius: 14px;
-    padding: 1.25rem 1.4rem;
+    padding: 1.2rem 1.35rem;
     position: relative;
     overflow: hidden;
-    backdrop-filter: blur(14px);
-    transition: all 0.25s ease-in-out;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.22s ease-in-out;
+    box-shadow: 0 3px 12px rgba(27, 49, 45, 0.05);
 }
 
 .stryx-metric-card:hover {
     transform: translateY(-2px);
-    border-color: var(--border-glow);
-    box-shadow: 0 8px 26px var(--accent-purple-glow);
+    border-color: var(--aqua-500);
+    box-shadow: 0 8px 22px rgba(78, 134, 157, 0.14);
 }
 
 .stryx-metric-card::before {
@@ -109,24 +188,25 @@ h1 {
     top: 0;
     left: 0;
     right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--light-violet), transparent);
-    opacity: 0.6;
+    height: 3px;
+    background: linear-gradient(90deg, var(--seaweed-500), var(--aqua-500), var(--sky-500));
 }
 
 .stryx-metric-label {
+    font-family: 'Inter', sans-serif;
     font-size: 0.78rem;
     font-weight: 600;
-    color: var(--text-secondary);
+    color: var(--teal-500);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     margin-bottom: 0.4rem;
 }
 
 .stryx-metric-value {
-    font-size: 1.65rem;
-    font-weight: 800;
-    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--teal-900);
     line-height: 1.2;
     letter-spacing: -0.02em;
     font-feature-settings: "tnum";
@@ -144,108 +224,147 @@ h1 {
 }
 
 .stryx-delta-positive {
-    background: rgba(0, 245, 212, 0.12);
-    color: var(--neon-cyan);
-    border: 1px solid rgba(0, 245, 212, 0.3);
+    background: var(--status-positive-bg);
+    color: var(--status-positive-text);
+    border: 1px solid var(--status-positive-bdr);
 }
 
 .stryx-delta-negative {
-    background: rgba(247, 37, 133, 0.12);
-    color: var(--neon-pink);
-    border: 1px solid rgba(247, 37, 133, 0.3);
+    background: var(--status-negative-bg);
+    color: var(--status-negative-text);
+    border: 1px solid var(--status-negative-bdr);
 }
 
 .stryx-delta-neutral {
-    background: rgba(167, 162, 189, 0.12);
-    color: var(--text-secondary);
-    border: 1px solid rgba(167, 162, 189, 0.3);
+    background: var(--pale-300);
+    color: var(--teal-700);
+    border: 1px solid var(--pale-500);
 }
 
-/* Custom Alert & Notification Banner */
+/* Smart Alert Banners */
 .stryx-alert-banner {
-    background: linear-gradient(135deg, rgba(28, 16, 52, 0.95), rgba(18, 10, 36, 0.95));
-    border-left: 4px solid var(--primary-violet);
-    border-top: 1px solid var(--border-subtle);
-    border-right: 1px solid var(--border-subtle);
-    border-bottom: 1px solid var(--border-subtle);
-    border-radius: 10px;
+    background: #FFFFFF;
+    border-left: 4px solid var(--sky-700);
+    border-top: 1px solid var(--pale-300);
+    border-right: 1px solid var(--pale-300);
+    border-bottom: 1px solid var(--pale-300);
+    border-radius: 12px;
     padding: 1rem 1.25rem;
-    margin-bottom: 1.25rem;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    margin-bottom: 0.85rem;
+    box-shadow: 0 2px 10px rgba(27, 49, 45, 0.04);
+}
+
+.stryx-alert-info {
+    background: var(--sky-50);
+    border-left-color: var(--aqua-700);
 }
 
 .stryx-alert-warning {
-    border-left-color: var(--neon-amber);
+    background: #FFFBEB;
+    border-left-color: #D97706;
 }
 
 .stryx-alert-danger {
-    border-left-color: var(--neon-pink);
+    background: #FFF1F2;
+    border-left-color: #E11D48;
 }
 
 .stryx-alert-success {
-    border-left-color: var(--neon-cyan);
+    background: var(--seaweed-50);
+    border-left-color: var(--seaweed-500);
 }
 
 /* Streamlit Tabs Customization */
 div[data-testid="stTabs"] button[role="tab"] {
     background: transparent;
-    color: var(--text-secondary);
+    color: var(--teal-500);
+    font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 0.9rem;
     padding: 10px 18px;
-    border-radius: 8px 8px 0 0;
+    border-radius: 10px 10px 0 0;
     border-bottom: 2px solid transparent;
     transition: all 0.2s ease;
 }
 
 div[data-testid="stTabs"] button[role="tab"]:hover {
-    color: var(--light-violet);
-    background: rgba(157, 78, 221, 0.08);
+    color: var(--teal-900);
+    background: rgba(195, 228, 248, 0.35);
 }
 
 div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-    color: #ffffff !important;
-    border-bottom: 2px solid var(--light-violet) !important;
-    background: linear-gradient(180deg, transparent 0%, rgba(157, 78, 221, 0.15) 100%) !important;
-    box-shadow: 0 4px 12px rgba(157, 78, 221, 0.2);
+    color: var(--teal-900) !important;
+    border-bottom: 3px solid var(--seaweed-500) !important;
+    background: linear-gradient(180deg, transparent 0%, rgba(111, 210, 217, 0.16) 100%) !important;
 }
 
-/* Futuristic Glass Card Container */
+/* White Card Container */
 .stryx-glass-container {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
+    background: #FFFFFF;
+    border: 1px solid var(--pale-300);
     border-radius: 16px;
     padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 16px rgba(27, 49, 45, 0.05);
 }
 
-/* Buttons */
+/* Primary Buttons (Deep Teal 700 & Seaweed 500) */
 .stButton > button {
-    background: linear-gradient(135deg, var(--deep-violet) 0%, var(--primary-violet) 100%);
-    color: #ffffff;
+    background: var(--teal-700);
+    color: #FFFFFF !important;
     font-weight: 600;
-    border-radius: 8px;
-    border: 1px solid rgba(199, 125, 255, 0.3);
+    border-radius: 10px;
+    border: 1px solid var(--teal-700);
     padding: 0.45rem 1.25rem;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 14px rgba(90, 24, 154, 0.35);
+    box-shadow: 0 2px 8px rgba(27, 49, 45, 0.12);
 }
 
 .stButton > button:hover {
+    background: var(--seaweed-700);
+    border-color: var(--seaweed-700);
     transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(157, 78, 221, 0.5);
-    border-color: var(--light-violet);
-    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(56, 109, 85, 0.25);
+    color: #FFFFFF !important;
 }
 
-/* Table Dark Aesthetic */
+.stDownloadButton > button {
+    background: var(--seaweed-500);
+    color: var(--seaweed-900) !important;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 1px solid var(--seaweed-500);
+    padding: 0.45rem 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.stDownloadButton > button:hover {
+    background: var(--seaweed-700);
+    border-color: var(--seaweed-700);
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+}
+
+/* Sidebar button contrast adjustment */
+section[data-testid="stSidebar"] .stButton > button {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(177, 231, 234, 0.45);
+    color: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background: var(--seaweed-500);
+    border-color: var(--seaweed-500);
+    color: var(--seaweed-900) !important;
+}
+
+/* Table Clean Healthcare Aesthetic */
 div[data-testid="stDataFrame"] {
-    border: 1px solid var(--border-subtle);
+    background: #FFFFFF;
+    border: 1px solid var(--pale-300);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 12px rgba(27, 49, 45, 0.04);
 }
 
 /* Custom Scrollbars */
@@ -254,49 +373,47 @@ div[data-testid="stDataFrame"] {
     height: 7px;
 }
 ::-webkit-scrollbar-track {
-    background: #090712;
+    background: var(--pale-100);
 }
 ::-webkit-scrollbar-thumb {
-    background: #3c2a63;
+    background: var(--teal-300);
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--primary-violet);
+    background: var(--teal-500);
 }
 
-/* Hero Logo Backlight Glow */
+/* Hero Logo Subtle Aqua & Sky Glow (matches light healthcare theme) */
 .stryx-hero-logo-wrap {
     position: relative;
     display: inline-block;
-    padding: 12px 26px 12px 14px;
-    margin: 0.7rem 0 0.45rem 0;
+    padding: 10px 22px 10px 8px;
+    margin: 0.65rem 0 0.45rem 0;
     isolation: isolate;
 }
 
 .stryx-hero-logo-wrap::before {
     content: '';
     position: absolute;
-    inset: -6px -10px;
-    border-radius: 3px;
+    inset: -4px -8px;
+    border-radius: 999px;
     background: radial-gradient(
         ellipse at center,
-        rgba(243, 232, 255, 0.85) 0%,
-        rgba(216, 180, 254, 0.52) 42%,
-        rgba(157, 78, 221, 0.25) 68%,
-        transparent 300%
+        rgba(111, 210, 217, 0.35) 0%,
+        rgba(127, 209, 250, 0.25) 50%,
+        transparent 100%
     );
-    filter: blur(50px);
+    filter: blur(14px);
     z-index: -1;
     pointer-events: none;
 }
 
 .stryx-hero-logo-img {
     display: block;
-    height: 76px;
+    height: 74px;
     width: auto;
     max-width: 100%;
     filter:
-        drop-shadow(0 0 3px rgba(255, 255, 255, 0.95))
-        drop-shadow(0 0 12px rgba(216, 180, 254, 0.9))
-        drop-shadow(0 0 26px rgba(76, 201, 240, 0.55));
+        drop-shadow(0 0 6px rgba(111, 210, 217, 0.55))
+        drop-shadow(0 4px 14px rgba(78, 134, 157, 0.28));
 }
