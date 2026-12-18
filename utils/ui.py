@@ -112,7 +112,7 @@ def render_smart_alert(title, message, alert_type="info"):
     """
     type_class = f"stryx-alert-{alert_type}"
     icons = {
-        "info": "!",
+        "info": "",
         "warning": "",
         "danger": "",
         "success": ""
