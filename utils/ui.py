@@ -112,12 +112,12 @@ def render_smart_alert(title, message, alert_type="info"):
     """
     type_class = f"stryx-alert-{alert_type}"
     icons = {
-        "info": "ℹ️",
-        "warning": "⚠️",
-        "danger": "🚨",
-        "success": "✅"
+        "info": "",
+        "warning": "",
+        "danger": "",
+        "success": ""
     }
-    icon = icons.get(alert_type, "ℹ️")
+    icon = icons.get(alert_type, "")
     
     html = f"""
     <div class="stryx-alert-banner {type_class}">

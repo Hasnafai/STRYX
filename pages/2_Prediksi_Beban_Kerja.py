@@ -44,7 +44,7 @@ st.sidebar.markdown(
 # -----------------------------------------------------------------------------
 # SIDEBAR: UPLOAD DATA BEBAN KERJA
 # -----------------------------------------------------------------------------
-st.sidebar.markdown("### 📂 Upload Data")
+st.sidebar.markdown("### Upload Data")
 
 uploaded_workload_file = st.sidebar.file_uploader(
     "Upload Data Beban Kerja Petugas (.xlsx)",
@@ -54,7 +54,7 @@ uploaded_workload_file = st.sidebar.file_uploader(
 )
 
 st.sidebar.download_button(
-    label="📥 Download Template Beban Kerja (.xlsx)",
+    label="Download Template Beban Kerja (.xlsx)",
     data=build_workload_template_bytes(),
     file_name="template_data_beban_kerja.xlsx",
     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -86,7 +86,7 @@ default_hours = int(np.clip(round(emp_stats.get("avg_working_hours", 140.0) / 5)
 default_staff = int(np.clip(emp_stats.get("active_staff", 4), 1, 30)) if emp_stats else 4
 
 st.sidebar.markdown("---")
-st.sidebar.markdown("### ⚙️ Konfigurasi Standar Kerja (WISN)")
+st.sidebar.markdown("### Konfigurasi Standar Kerja (WISN)")
 if emp_stats:
     st.sidebar.caption("Parameter default di bawah telah dikalibrasi otomatis dari dataset beban kerja. Anda tetap dapat menggesernya untuk simulasi:")
 else:
@@ -121,14 +121,14 @@ current_staff = st.sidebar.number_input(
 )
 
 st.sidebar.markdown("---")
-st.sidebar.markdown("### 📌 Status Integrasi Data")
-st.sidebar.success(f"✅ Data Klaim Terhubung ({len(df):,} episode)")
+st.sidebar.markdown("### Status Integrasi Data")
+st.sidebar.success(f"Data Klaim Terhubung ({len(df):,} episode)")
 
 if emp_stats:
     sumber_bk = "Unggahan Kustom" if uploaded_workload_file is not None else "File Lokal (`data_beban_kerja.xlsx`)"
-    st.sidebar.success(f"✅ Data Beban Kerja {sumber_bk} Aktif ({len(workload_df):,} baris, {emp_stats['active_staff']} petugas)")
+    st.sidebar.success(f"Data Beban Kerja {sumber_bk} Aktif ({len(workload_df):,} baris, {emp_stats['active_staff']} petugas)")
 else:
-    st.sidebar.info("ℹ️ Mode Standar WISN Default Aktif (Unggah `data_beban_kerja.xlsx` di atas jika sudah siap).")
+    st.sidebar.info("Mode Standar WISN Default Aktif (Unggah `data_beban_kerja.xlsx` di atas jika sudah siap).")
 
 # Header
 render_header(
@@ -431,7 +431,7 @@ if forecast_result:
                 height=320
             )
     else:
-        st.markdown("#### 📂 Integrasi Data Beban Kerja Petugas (`data_beban_kerja.xlsx`)")
+        st.markdown("#### Integrasi Data Beban Kerja Petugas (`data_beban_kerja.xlsx`)")
         st.info(
             "Saat ini halaman berjalan menggunakan **Mode Standar WISN Default**. "
             "Jika dataset Excel beban kerja petugas sudah selesai dibuat, unggah melalui panel **Upload Data** di sidebar sebelah kiri "

@@ -75,10 +75,6 @@ def show_beranda():
             <div class="stryx-badge">PREDICT THE LOAD, PREVENT THE RISK</div>
             {hero_brand_html}
             <p style="font-size: 1.15rem; color: #386D55; font-weight: 600; margin: 0 0 0.8rem 0;">Staffing Trend & Risk Intelligence eXplorer</p>
-            <p style="color: #3A534D; max-width: 900px; font-size: 0.96rem; line-height: 1.65; margin: 0;">
-                Platform analitik cerdas rumah sakit untuk memantau performa klaim JKN, mendeteksi risiko disparitas tarif INA-CBG, 
-                dan meramalkan beban kerja petugas verifikator/koder secara presisi berdasarkan tren pelayanan historis.
-            </p>
         </div>
         """,
         unsafe_allow_html=True

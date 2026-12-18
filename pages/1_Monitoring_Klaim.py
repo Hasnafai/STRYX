@@ -54,7 +54,7 @@ uploaded_file = st.sidebar.file_uploader(
 )
 
 st.sidebar.download_button(
-    label="📥 Download Template Data Klaim (.xlsx)",
+    label="Download Template Data Klaim (.xlsx)",
     data=build_claim_template_bytes(),
     file_name="template_data_klaim.xlsx",
     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -734,7 +734,7 @@ with tab_risiko:
     # Download Button
     csv_data = display_audit.to_csv(index=False).encode('utf-8')
     st.download_button(
-        label="📥 Download Daftar Audit Klaim (.CSV)",
+        label="Download Daftar Audit Klaim (.CSV)",
         data=csv_data,
         file_name="stryx_audit_klaim.csv",
         mime="text/csv"
